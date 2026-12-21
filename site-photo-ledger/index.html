@@ -1,0 +1,50 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>현장사진 분류와 공사 사진대장 자동화 - 화면 체험</title><style>
+:root{--c:#2454d6;--bg:#f5f6fa;--t:#1c2233;--m:#667085;--l:#e4e7ee}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:15px/1.6 system-ui,"Malgun Gothic",sans-serif;background:var(--bg);color:var(--t)}
+.wrap{max-width:980px;margin:0 auto;padding:16px}
+header{background:var(--c);color:#fff;border-radius:16px;padding:24px 22px}
+header h1{font-size:23px;line-height:1.35}header p{opacity:.92;margin-top:6px}
+.kpi{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.kpi span{background:rgba(255,255,255,.17);border-radius:999px;padding:4px 12px;font-size:13px}
+section{background:#fff;border:1px solid var(--l);border-radius:14px;padding:18px;margin-top:14px}
+h2{font-size:16px;margin-bottom:10px}
+.hint{color:var(--m);font-size:13px;margin-bottom:10px}
+button,select,input,textarea{font:inherit;border:1px solid var(--l);border-radius:8px;padding:7px 11px;background:#fff;color:var(--t);max-width:100%}
+button{cursor:pointer}button.p,button.on{background:var(--c);border-color:var(--c);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.card{border:1px solid var(--l);border-radius:10px;padding:12px}
+.card.sel{border-color:var(--c);box-shadow:0 0 0 2px var(--c) inset}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid var(--l);padding:6px;text-align:left}
+.scroll{overflow-x:auto}
+.tag{display:inline-block;border-radius:6px;padding:1px 8px;font-size:12px;background:#eef2ff;color:var(--c)}
+.tag.w{background:#fff1e7;color:#b54708}
+.log{background:#111827;color:#d1fadf;border-radius:10px;padding:10px;font:12px/1.5 Consolas,monospace;height:150px;overflow:auto;white-space:pre-wrap}
+ol.tl{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+ol.tl li{border-top:4px solid var(--c);background:var(--bg);border-radius:8px;padding:10px}
+ol.tl b{display:block}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.flow span{border:1px solid var(--l);border-radius:8px;padding:8px 12px;background:var(--bg)}.flow i{color:var(--c);font-style:normal}
+ul.ck{list-style:none}ul.ck li{padding:3px 0 3px 24px;position:relative}ul.ck li:before{content:"✓";position:absolute;left:4px;color:var(--c);font-weight:700}
+nav{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}nav a{padding:7px 14px;border-radius:999px;background:#fff;border:1px solid var(--l);color:var(--t);text-decoration:none}nav a.on{background:var(--c);border-color:var(--c);color:#fff}
+@media print{nav{display:none}}
+footer{color:var(--m);font-size:12px;text-align:center;padding:16px}
+@media print{button,.noprint{display:none!important}body{background:#fff}section{break-inside:avoid}header{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+:root{--c:#3f6212}</style></head><body><div class="wrap">
+<header><h1>현장사진 분류와 공사 사진대장 자동화</h1><p>사진을 올리면 공종·전중후로 나뉘고, 담당자는 틀린 것만 고칩니다.</p><div class="kpi"><span>자동 분류 제안</span><span>확인 필요 따로 표시</span><span>사진대장 출력</span></div></header>
+<nav><a href="index.html" class="on">화면 체험</a><a href="admin.html">관리자 화면</a><a href="plan.html">개발 계획</a></nav>
+<section><h2>직접 눌러 보는 핵심 화면</h2><div class="hint">사진 파일을 여러 장 고르거나 예시를 눌러 보세요. 시연은 파일 이름으로 분류를 흉내 내며, 실제 개발은 AI 이미지 분석과 촬영 정보를 씁니다. 사진은 전송되지 않습니다.</div><div class="row"><input id="f" type="file" accept="image/*" multiple><button id="ex" class="p">예시 6장 넣기</button><button id="csv">목록 내려받기</button><button onclick="print()">사진대장 인쇄</button></div><p id="st" class="hint"></p><div class="cols" id="g"></div></section>
+<footer>제안 설명용 시연 화면입니다. 모든 데이터는 가상의 예시이며 브라우저 안에서만 동작하고 어디에도 전송되지 않습니다.</footer>
+</div>
+<script>const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const won=n=>n.toLocaleString('ko-KR')+'원';
+const K=['방수','도장','균열보수','타일'],S=['전','중','후'];let L=[];
+function guess(name){return{name,k:K.find(k=>name.includes(k))||'',s:S.find(s=>name.includes('_'+s))||''}}
+function R(){$('#g').replaceChildren(...L.map(p=>{const pick=(a,key)=>{const s=el('select',{onchange:e=>{p[key]=e.target.value;R()}});s.append(el('option',{value:'',textContent:'선택'}),...a.map(v=>el('option',{textContent:v,selected:p[key]===v})));return s};return el('div',{className:'card'},p.src?el('img',{src:p.src,style:'width:100%;height:140px;object-fit:cover;border-radius:8px'}):el('div',{style:'height:140px;border-radius:8px;background:#d9e2c8;display:grid;place-items:center',textContent:'예시 사진'}),el('div',{textContent:p.name}),el('div',{className:'row'},pick(K,'k'),pick(S,'s'),el('span',{className:'tag'+(p.k&&p.s?'':' w'),textContent:p.k&&p.s?'분류됨':'확인 필요'})))}));const n=L.filter(p=>!p.k||!p.s).length;$('#st').textContent=L.length?'전체 '+L.length+'장 · 확인 필요 '+n+'장':''}
+$('#ex').onclick=()=>{L=['방수_전.jpg','방수_중.jpg','방수_후.jpg','도장_전.jpg','IMG_2041.jpg','타일_후.jpg'].map(guess);R()};
+$('#f').onchange=e=>{L=[...e.target.files].map(f=>({...guess(f.name),src:URL.createObjectURL(f)}));R()};
+$('#csv').onclick=()=>{const t='\ufeff파일,공종,단계\n'+L.map(p=>[p.name,p.k,p.s].join(',')).join('\n');el('a',{href:URL.createObjectURL(new Blob([t],{type:'text/csv'})),download:'사진대장.csv'}).click()};$('#ex').click();</script></body></html>

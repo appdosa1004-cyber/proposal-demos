@@ -1,0 +1,46 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Flutter 앱 고도화와 입점형 쇼핑몰 - 개발 계획</title><style>
+:root{--c:#2454d6;--bg:#f5f6fa;--t:#1c2233;--m:#667085;--l:#e4e7ee}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:15px/1.6 system-ui,"Malgun Gothic",sans-serif;background:var(--bg);color:var(--t)}
+.wrap{max-width:980px;margin:0 auto;padding:16px}
+header{background:var(--c);color:#fff;border-radius:16px;padding:24px 22px}
+header h1{font-size:23px;line-height:1.35}header p{opacity:.92;margin-top:6px}
+.kpi{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.kpi span{background:rgba(255,255,255,.17);border-radius:999px;padding:4px 12px;font-size:13px}
+section{background:#fff;border:1px solid var(--l);border-radius:14px;padding:18px;margin-top:14px}
+h2{font-size:16px;margin-bottom:10px}
+.hint{color:var(--m);font-size:13px;margin-bottom:10px}
+button,select,input,textarea{font:inherit;border:1px solid var(--l);border-radius:8px;padding:7px 11px;background:#fff;color:var(--t);max-width:100%}
+button{cursor:pointer}button.p,button.on{background:var(--c);border-color:var(--c);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.card{border:1px solid var(--l);border-radius:10px;padding:12px}
+.card.sel{border-color:var(--c);box-shadow:0 0 0 2px var(--c) inset}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid var(--l);padding:6px;text-align:left}
+.scroll{overflow-x:auto}
+.tag{display:inline-block;border-radius:6px;padding:1px 8px;font-size:12px;background:#eef2ff;color:var(--c)}
+.tag.w{background:#fff1e7;color:#b54708}
+.log{background:#111827;color:#d1fadf;border-radius:10px;padding:10px;font:12px/1.5 Consolas,monospace;height:150px;overflow:auto;white-space:pre-wrap}
+ol.tl{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+ol.tl li{border-top:4px solid var(--c);background:var(--bg);border-radius:8px;padding:10px}
+ol.tl b{display:block}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.flow span{border:1px solid var(--l);border-radius:8px;padding:8px 12px;background:var(--bg)}.flow i{color:var(--c);font-style:normal}
+ul.ck{list-style:none}ul.ck li{padding:3px 0 3px 24px;position:relative}ul.ck li:before{content:"✓";position:absolute;left:4px;color:var(--c);font-weight:700}
+nav{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}nav a{padding:7px 14px;border-radius:999px;background:#fff;border:1px solid var(--l);color:var(--t);text-decoration:none}nav a.on{background:var(--c);border-color:var(--c);color:#fff}
+@media print{nav{display:none}}
+footer{color:var(--m);font-size:12px;text-align:center;padding:16px}
+@media print{button,.noprint{display:none!important}body{background:#fff}section{break-inside:avoid}header{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+:root{--c:#4338ca}</style></head><body><div class="wrap">
+<header><h1>Flutter 앱 고도화와 입점형 쇼핑몰</h1><p>여러 입점사 상품을 한 번에 결제하고, 입점사·상품 단위로 부분 취소하고 정산합니다.</p><div class="kpi"><span>입점형 오픈마켓</span><span>부분 취소</span><span>입점사별 정산</span></div></header>
+<nav><a href="index.html">화면 체험</a><a href="admin.html">관리자 화면</a><a href="plan.html" class="on">개발 계획</a></nav>
+<section><h2>진행 순서</h2><ol class="tl"><li><b>1/4~1/8</b>기존 코드 인수: 빌드 재현, 화면·DB·권한 지도</li><li><b>1/15</b>1차 심사 제출: 지도, 건강 기록</li><li><b>1/29</b>2차 제출: 달력, 운동, 채팅, 위젯</li><li><b>2/1~4/2</b>쇼핑몰, 셀러센터, PG 정산</li></ol></section>
+<section><h2>구성</h2><div class="flow"><span>Flutter 앱</span><i>→</i><span>Supabase(RLS)</span><i>→</i><span>PG 결제·지급대행</span><i>→</i><span>셀러센터·관리자(Next.js)</span></div></section>
+<div class="cols"><section><h2>완료 확인 기준</h2><ul class="ck"><li>기존 기능 점검표 통과</li><li>상품·입점사 단위 부분 취소</li><li>정산액이 주문 기록과 일치</li><li>소스코드를 귀사 저장소에 반영</li></ul></section>
+<section><h2>미팅에서 먼저 여쭙겠습니다</h2><ul class="ck"><li>PG 정산 솔루션은 정하셨나요?</li><li>1월 15일 제출에 꼭 들어가야 할 기능은 무엇인가요?</li></ul></section></div>
+<section><h2>함께 일하는 방식</h2><ul class="ck"><li>매주 동작하는 화면으로 진행 상황을 보여 드립니다</li><li>범위가 바뀌면 일정과 금액을 문서로 먼저 합의합니다</li><li>소스코드와 운영 계정은 발주처 명의로 인도합니다</li></ul></section>
+<footer>제안 설명용 시연 화면입니다. 모든 데이터는 가상의 예시이며 브라우저 안에서만 동작하고 어디에도 전송되지 않습니다.</footer>
+</div>
+</body></html>

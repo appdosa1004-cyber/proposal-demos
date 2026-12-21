@@ -1,0 +1,51 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Flutter 앱 고도화와 입점형 쇼핑몰 - 화면 체험</title><style>
+:root{--c:#2454d6;--bg:#f5f6fa;--t:#1c2233;--m:#667085;--l:#e4e7ee}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:15px/1.6 system-ui,"Malgun Gothic",sans-serif;background:var(--bg);color:var(--t)}
+.wrap{max-width:980px;margin:0 auto;padding:16px}
+header{background:var(--c);color:#fff;border-radius:16px;padding:24px 22px}
+header h1{font-size:23px;line-height:1.35}header p{opacity:.92;margin-top:6px}
+.kpi{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.kpi span{background:rgba(255,255,255,.17);border-radius:999px;padding:4px 12px;font-size:13px}
+section{background:#fff;border:1px solid var(--l);border-radius:14px;padding:18px;margin-top:14px}
+h2{font-size:16px;margin-bottom:10px}
+.hint{color:var(--m);font-size:13px;margin-bottom:10px}
+button,select,input,textarea{font:inherit;border:1px solid var(--l);border-radius:8px;padding:7px 11px;background:#fff;color:var(--t);max-width:100%}
+button{cursor:pointer}button.p,button.on{background:var(--c);border-color:var(--c);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.card{border:1px solid var(--l);border-radius:10px;padding:12px}
+.card.sel{border-color:var(--c);box-shadow:0 0 0 2px var(--c) inset}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid var(--l);padding:6px;text-align:left}
+.scroll{overflow-x:auto}
+.tag{display:inline-block;border-radius:6px;padding:1px 8px;font-size:12px;background:#eef2ff;color:var(--c)}
+.tag.w{background:#fff1e7;color:#b54708}
+.log{background:#111827;color:#d1fadf;border-radius:10px;padding:10px;font:12px/1.5 Consolas,monospace;height:150px;overflow:auto;white-space:pre-wrap}
+ol.tl{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+ol.tl li{border-top:4px solid var(--c);background:var(--bg);border-radius:8px;padding:10px}
+ol.tl b{display:block}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.flow span{border:1px solid var(--l);border-radius:8px;padding:8px 12px;background:var(--bg)}.flow i{color:var(--c);font-style:normal}
+ul.ck{list-style:none}ul.ck li{padding:3px 0 3px 24px;position:relative}ul.ck li:before{content:"✓";position:absolute;left:4px;color:var(--c);font-weight:700}
+nav{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}nav a{padding:7px 14px;border-radius:999px;background:#fff;border:1px solid var(--l);color:var(--t);text-decoration:none}nav a.on{background:var(--c);border-color:var(--c);color:#fff}
+@media print{nav{display:none}}
+footer{color:var(--m);font-size:12px;text-align:center;padding:16px}
+@media print{button,.noprint{display:none!important}body{background:#fff}section{break-inside:avoid}header{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+:root{--c:#4338ca}</style></head><body><div class="wrap">
+<header><h1>Flutter 앱 고도화와 입점형 쇼핑몰</h1><p>여러 입점사 상품을 한 번에 결제하고, 입점사·상품 단위로 부분 취소하고 정산합니다.</p><div class="kpi"><span>입점형 오픈마켓</span><span>부분 취소</span><span>입점사별 정산</span></div></header>
+<nav><a href="index.html" class="on">화면 체험</a><a href="admin.html">관리자 화면</a><a href="plan.html">개발 계획</a></nav>
+<section><h2>직접 눌러 보는 핵심 화면</h2><div class="hint">상품을 담고 결제한 뒤, 주문 내역에서 상품 하나만 취소해 보세요. 입점사 정산액이 바로 바뀝니다.</div><div class="cols"><div><h2>상품</h2><div id="pd"></div></div><div><h2>장바구니</h2><div id="ct" class="card"></div><button id="pay" class="p" style="margin-top:8px">결제하기(시연)</button></div></div>
+<h2 style="margin-top:14px">주문 내역</h2><div class="scroll"><table><tbody id="od"></tbody></table></div><h2 style="margin-top:14px">입점사 정산 (수수료 12%)</h2><div class="scroll"><table><tbody id="sv"></tbody></table></div></section>
+<footer>제안 설명용 시연 화면입니다. 모든 데이터는 가상의 예시이며 브라우저 안에서만 동작하고 어디에도 전송되지 않습니다.</footer>
+</div>
+<script>const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const won=n=>n.toLocaleString('ko-KR')+'원';
+const P=[['A 브랜드','올인원 로션',23000],['A 브랜드','선크림',18000],['B 브랜드','프로틴 12입',32000],['C 브랜드','폼롤러',15000]];let cart=[],orders=[];
+$('#pd').replaceChildren(...P.map((p,i)=>el('div',{className:'row'},el('span',{className:'tag',textContent:p[0]}),p[1]+' '+won(p[2]),el('button',{textContent:'담기',onclick:()=>{cart.push(i);R()}}))));
+function R(){const s=cart.reduce((a,i)=>a+P[i][2],0);$('#ct').replaceChildren(...(cart.length?cart.map((i,k)=>el('div',{className:'row'},P[i][1],el('button',{textContent:'빼기',onclick:()=>{cart.splice(k,1);R()}}))):['담은 상품이 없습니다']),el('b',{textContent:'합계 '+won(s)}));$('#pay').disabled=!cart.length;
+$('#od').replaceChildren(...orders.map(o=>el('tr',{},el('td',{textContent:'주문 '+o.no}),el('td',{textContent:P[o.i][0]+' / '+P[o.i][1]}),el('td',{textContent:won(P[o.i][2])}),el('td',{},o.c?el('span',{className:'tag w',textContent:'취소·환불'}):el('button',{textContent:'이 상품만 취소',onclick:()=>{o.c=true;R()}})))));
+const by={};orders.filter(o=>!o.c).forEach(o=>by[P[o.i][0]]=(by[P[o.i][0]]||0)+P[o.i][2]);$('#sv').replaceChildren(el('tr',{},...['입점사','판매액','수수료','지급액'].map(t=>el('th',{textContent:t}))),...Object.entries(by).map(([k,v])=>el('tr',{},...[k,won(v),won(Math.round(v*.12)),won(v-Math.round(v*.12))].map(t=>el('td',{textContent:t})))))}
+let n=1001;$('#pay').onclick=()=>{cart.forEach(i=>orders.push({no:n,i}));n++;cart=[];R()};R();</script></body></html>

@@ -1,0 +1,60 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>교량·터널 외관조사망도 태블릿 앱 - 화면 체험</title><style>
+:root{--c:#2454d6;--bg:#f5f6fa;--t:#1c2233;--m:#667085;--l:#e4e7ee}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:15px/1.6 system-ui,"Malgun Gothic",sans-serif;background:var(--bg);color:var(--t)}
+.wrap{max-width:980px;margin:0 auto;padding:16px}
+header{background:var(--c);color:#fff;border-radius:16px;padding:24px 22px}
+header h1{font-size:23px;line-height:1.35}header p{opacity:.92;margin-top:6px}
+.kpi{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.kpi span{background:rgba(255,255,255,.17);border-radius:999px;padding:4px 12px;font-size:13px}
+section{background:#fff;border:1px solid var(--l);border-radius:14px;padding:18px;margin-top:14px}
+h2{font-size:16px;margin-bottom:10px}
+.hint{color:var(--m);font-size:13px;margin-bottom:10px}
+button,select,input,textarea{font:inherit;border:1px solid var(--l);border-radius:8px;padding:7px 11px;background:#fff;color:var(--t);max-width:100%}
+button{cursor:pointer}button.p,button.on{background:var(--c);border-color:var(--c);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.card{border:1px solid var(--l);border-radius:10px;padding:12px}
+.card.sel{border-color:var(--c);box-shadow:0 0 0 2px var(--c) inset}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid var(--l);padding:6px;text-align:left}
+.scroll{overflow-x:auto}
+.tag{display:inline-block;border-radius:6px;padding:1px 8px;font-size:12px;background:#eef2ff;color:var(--c)}
+.tag.w{background:#fff1e7;color:#b54708}
+.log{background:#111827;color:#d1fadf;border-radius:10px;padding:10px;font:12px/1.5 Consolas,monospace;height:150px;overflow:auto;white-space:pre-wrap}
+ol.tl{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+ol.tl li{border-top:4px solid var(--c);background:var(--bg);border-radius:8px;padding:10px}
+ol.tl b{display:block}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.flow span{border:1px solid var(--l);border-radius:8px;padding:8px 12px;background:var(--bg)}.flow i{color:var(--c);font-style:normal}
+ul.ck{list-style:none}ul.ck li{padding:3px 0 3px 24px;position:relative}ul.ck li:before{content:"✓";position:absolute;left:4px;color:var(--c);font-weight:700}
+nav{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}nav a{padding:7px 14px;border-radius:999px;background:#fff;border:1px solid var(--l);color:var(--t);text-decoration:none}nav a.on{background:var(--c);border-color:var(--c);color:#fff}
+@media print{nav{display:none}}
+footer{color:var(--m);font-size:12px;text-align:center;padding:16px}
+@media print{button,.noprint{display:none!important}body{background:#fff}section{break-inside:avoid}header{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+:root{--c:#0f766e}</style></head><body><div class="wrap">
+<header><h1>교량·터널 외관조사망도 태블릿 앱</h1><p>통신이 끊겨도 작성한 손상이 남고, 사무실에 돌아오면 바로 보고서가 나옵니다.</p><div class="kpi"><span>CAD·PDF·이미지 도면</span><span>오프라인 작성</span><span>손상 목록 자동 생성</span></div></header>
+<nav><a href="index.html" class="on">화면 체험</a><a href="admin.html">관리자 화면</a><a href="plan.html">개발 계획</a></nav>
+<section><h2>직접 눌러 보는 핵심 화면</h2><div class="hint">손상 종류를 고르고 도면 위를 끌어서 그려 보세요. "통신 끊김"을 누른 뒤 그려도 저장되고, 다시 연결하면 올라갑니다.</div><div class="row"><select id="type"><option>균열</option><option>누수</option><option>박리·박락</option><option>백태</option></select><input id="w" type="number" step="0.1" value="0.3" style="width:90px"> mm 폭<button id="net" class="on">통신 연결됨</button><button id="undo">되돌리기</button><button id="csv" class="p">손상 목록 내려받기</button><button onclick="print()">보고서 인쇄</button></div>
+<canvas id="cv" width="900" height="360" style="width:100%;border:1px solid var(--l);border-radius:10px;touch-action:none;background:#fff"></canvas>
+<p id="st" class="hint"></p><div class="scroll"><table><thead><tr><th>번호</th><th>종류</th><th>위치(STA)</th><th>폭(mm)</th><th>길이(m)</th><th>저장</th></tr></thead><tbody id="tb"></tbody></table></div></section>
+<footer>제안 설명용 시연 화면입니다. 모든 데이터는 가상의 예시이며 브라우저 안에서만 동작하고 어디에도 전송되지 않습니다.</footer>
+</div>
+<script>const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const won=n=>n.toLocaleString('ko-KR')+'원';
+const cv=$('#cv'),x=cv.getContext('2d');let online=true,cur=null,list=JSON.parse(localStorage.getItem('brg')||'[]');
+const col={'균열':'#dc2626','누수':'#2563eb','박리·박락':'#d97706','백태':'#7c3aed'};
+function plan(){x.clearRect(0,0,900,360);x.strokeStyle='#94a3b8';x.lineWidth=1;x.strokeRect(40,40,820,280);x.beginPath();for(let i=1;i<10;i++){x.moveTo(40+i*82,40);x.lineTo(40+i*82,320)}[133,227].forEach(y=>{x.moveTo(40,y);x.lineTo(860,y)});x.stroke();x.fillStyle='#64748b';x.font='12px sans-serif';for(let i=0;i<=10;i++)x.fillText('STA '+i*5+'m',30+i*82,336);['좌측벽','천장','우측벽'].forEach((t,i)=>x.fillText(t,4,90+i*94))}
+function draw(){plan();[...list,cur].filter(Boolean).forEach(d=>{x.strokeStyle=col[d.type];x.lineWidth=3;x.beginPath();d.p.forEach((p,i)=>i?x.lineTo(...p):x.moveTo(...p));x.stroke();x.fillStyle=col[d.type];if(d.n)x.fillText('#'+d.n,d.p[0][0]+4,d.p[0][1]-6)})}
+const len=p=>p.reduce((s,q,i)=>i?s+Math.hypot(q[0]-p[i-1][0],q[1]-p[i-1][1]):0,0)*50/820;
+function table(){$('#tb').replaceChildren(...list.map(d=>el('tr',{},...[d.n,d.type,((d.p[0][0]-40)*50/820).toFixed(1)+'m',d.w,len(d.p).toFixed(2),d.sync?'서버':'태블릿'].map(v=>el('td',{textContent:v})))));const q=list.filter(d=>!d.sync).length;$('#st').textContent='손상 '+list.length+'건, 업로드 대기 '+q+'건';localStorage.setItem('brg',JSON.stringify(list))}
+const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*900/r.width,(e.clientY-r.top)*360/r.height]};
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);cur={type:$('#type').value,w:$('#w').value,p:[pos(e)]}};
+cv.onpointermove=e=>{if(cur){cur.p.push(pos(e));draw()}};
+cv.onpointerup=()=>{if(cur&&len(cur.p)>.1){cur.n=list.length+1;cur.sync=online;list.push(cur)}cur=null;draw();table()};
+$('#undo').onclick=()=>{list.pop();draw();table()};
+$('#net').onclick=e=>{online=!online;e.target.textContent=online?'통신 연결됨':'통신 끊김';e.target.classList.toggle('on',online);if(online)list.forEach(d=>d.sync=true);table()};
+$('#csv').onclick=()=>{const t='\ufeff번호,종류,폭(mm),길이(m)\n'+list.map(d=>[d.n,d.type,d.w,len(d.p).toFixed(2)].join(',')).join('\n');const a=el('a',{href:URL.createObjectURL(new Blob([t],{type:'text/csv'})),download:'손상목록.csv'});a.click()};
+draw();table();</script></body></html>

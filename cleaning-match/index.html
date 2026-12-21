@@ -1,0 +1,49 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>청소 업체 매칭 웹앱 - 화면 체험</title><style>
+:root{--c:#2454d6;--bg:#f5f6fa;--t:#1c2233;--m:#667085;--l:#e4e7ee}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:15px/1.6 system-ui,"Malgun Gothic",sans-serif;background:var(--bg);color:var(--t)}
+.wrap{max-width:980px;margin:0 auto;padding:16px}
+header{background:var(--c);color:#fff;border-radius:16px;padding:24px 22px}
+header h1{font-size:23px;line-height:1.35}header p{opacity:.92;margin-top:6px}
+.kpi{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.kpi span{background:rgba(255,255,255,.17);border-radius:999px;padding:4px 12px;font-size:13px}
+section{background:#fff;border:1px solid var(--l);border-radius:14px;padding:18px;margin-top:14px}
+h2{font-size:16px;margin-bottom:10px}
+.hint{color:var(--m);font-size:13px;margin-bottom:10px}
+button,select,input,textarea{font:inherit;border:1px solid var(--l);border-radius:8px;padding:7px 11px;background:#fff;color:var(--t);max-width:100%}
+button{cursor:pointer}button.p,button.on{background:var(--c);border-color:var(--c);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.card{border:1px solid var(--l);border-radius:10px;padding:12px}
+.card.sel{border-color:var(--c);box-shadow:0 0 0 2px var(--c) inset}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid var(--l);padding:6px;text-align:left}
+.scroll{overflow-x:auto}
+.tag{display:inline-block;border-radius:6px;padding:1px 8px;font-size:12px;background:#eef2ff;color:var(--c)}
+.tag.w{background:#fff1e7;color:#b54708}
+.log{background:#111827;color:#d1fadf;border-radius:10px;padding:10px;font:12px/1.5 Consolas,monospace;height:150px;overflow:auto;white-space:pre-wrap}
+ol.tl{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+ol.tl li{border-top:4px solid var(--c);background:var(--bg);border-radius:8px;padding:10px}
+ol.tl b{display:block}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.flow span{border:1px solid var(--l);border-radius:8px;padding:8px 12px;background:var(--bg)}.flow i{color:var(--c);font-style:normal}
+ul.ck{list-style:none}ul.ck li{padding:3px 0 3px 24px;position:relative}ul.ck li:before{content:"✓";position:absolute;left:4px;color:var(--c);font-weight:700}
+nav{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}nav a{padding:7px 14px;border-radius:999px;background:#fff;border:1px solid var(--l);color:var(--t);text-decoration:none}nav a.on{background:var(--c);border-color:var(--c);color:#fff}
+@media print{nav{display:none}}
+footer{color:var(--m);font-size:12px;text-align:center;padding:16px}
+@media print{button,.noprint{display:none!important}body{background:#fff}section{break-inside:avoid}header{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+:root{--c:#0369a1}</style></head><body><div class="wrap">
+<header><h1>청소 업체 매칭 웹앱</h1><p>요청하면 가까운 업체의 견적이 모이고, 이용자가 비교해 고릅니다.</p><div class="kpi"><span>설치 없는 웹앱</span><span>견적 비교</span><span>약 40일</span></div></header>
+<nav><a href="index.html" class="on">화면 체험</a><a href="admin.html">관리자 화면</a><a href="plan.html">개발 계획</a></nav>
+<section><h2>직접 눌러 보는 핵심 화면</h2><div class="hint">요청을 보내면 견적이 도착합니다. 정렬을 바꾸고 업체를 선택해 보세요.</div><div class="row"><select id="kind"><option value="1">원룸 청소</option><option value="2">투룸 청소</option><option value="3.5">입주 청소(30평)</option></select><select id="area"><option>덕양구</option><option>일산동구</option><option>마포구</option></select><button id="go" class="p">견적 요청</button></div>
+<div class="row"><button data-s="price" class="on">가격순</button><button data-s="dist">거리순</button><button data-s="star">평점순</button></div><div id="list" class="cols"></div><p id="st" class="hint"></p></section>
+<footer>제안 설명용 시연 화면입니다. 모든 데이터는 가상의 예시이며 브라우저 안에서만 동작하고 어디에도 전송되지 않습니다.</footer>
+</div>
+<script>const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const won=n=>n.toLocaleString('ko-KR')+'원';
+const V=[['반짝홈케어',62000,1.2,4.6],['새집클린',55000,4.8,4.3],['우리동네청소',70000,.7,4.9],['클린파트너',59000,2.9,4.5]];let qs=[],sort='price',sel=null;
+function R(){const a=[...qs].sort((x,y)=>sort==='price'?x.price-y.price:sort==='dist'?x.dist-y.dist:y.star-x.star);$('#list').replaceChildren(...a.map(v=>el('div',{className:'card'+(sel===v.n?' sel':'')},el('b',{textContent:v.n}),el('div',{textContent:won(v.price)+' · '+v.dist+'km · 평점 '+v.star}),el('button',{textContent:sel===v.n?'예약 요청됨':'이 업체 선택',onclick:()=>{sel=v.n;$('#st').textContent=v.n+'에 예약 요청을 보냈습니다. 업체가 수락하면 알림톡이 갑니다.';R()}}))))}
+$('#go').onclick=()=>{sel=null;qs=[];$('#st').textContent=$('#area').value+' 주변 업체에 요청을 보냈습니다.';R();V.forEach(([n,p,dist,star],i)=>setTimeout(()=>{qs.push({n,price:Math.round(p*+$('#kind').value/1000)*1000,dist,star});R()},350*(i+1)))};
+$$('[data-s]').forEach(b=>b.onclick=()=>{sort=b.dataset.s;$$('[data-s]').forEach(c=>c.classList.toggle('on',c===b));R()});$('#go').click();</script></body></html>

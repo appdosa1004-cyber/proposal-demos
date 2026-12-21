@@ -1,0 +1,52 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>STM32 화재 감지 장비 펌웨어 기능 추가 - 화면 체험</title><style>
+:root{--c:#2454d6;--bg:#f5f6fa;--t:#1c2233;--m:#667085;--l:#e4e7ee}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:15px/1.6 system-ui,"Malgun Gothic",sans-serif;background:var(--bg);color:var(--t)}
+.wrap{max-width:980px;margin:0 auto;padding:16px}
+header{background:var(--c);color:#fff;border-radius:16px;padding:24px 22px}
+header h1{font-size:23px;line-height:1.35}header p{opacity:.92;margin-top:6px}
+.kpi{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.kpi span{background:rgba(255,255,255,.17);border-radius:999px;padding:4px 12px;font-size:13px}
+section{background:#fff;border:1px solid var(--l);border-radius:14px;padding:18px;margin-top:14px}
+h2{font-size:16px;margin-bottom:10px}
+.hint{color:var(--m);font-size:13px;margin-bottom:10px}
+button,select,input,textarea{font:inherit;border:1px solid var(--l);border-radius:8px;padding:7px 11px;background:#fff;color:var(--t);max-width:100%}
+button{cursor:pointer}button.p,button.on{background:var(--c);border-color:var(--c);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.card{border:1px solid var(--l);border-radius:10px;padding:12px}
+.card.sel{border-color:var(--c);box-shadow:0 0 0 2px var(--c) inset}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid var(--l);padding:6px;text-align:left}
+.scroll{overflow-x:auto}
+.tag{display:inline-block;border-radius:6px;padding:1px 8px;font-size:12px;background:#eef2ff;color:var(--c)}
+.tag.w{background:#fff1e7;color:#b54708}
+.log{background:#111827;color:#d1fadf;border-radius:10px;padding:10px;font:12px/1.5 Consolas,monospace;height:150px;overflow:auto;white-space:pre-wrap}
+ol.tl{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+ol.tl li{border-top:4px solid var(--c);background:var(--bg);border-radius:8px;padding:10px}
+ol.tl b{display:block}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.flow span{border:1px solid var(--l);border-radius:8px;padding:8px 12px;background:var(--bg)}.flow i{color:var(--c);font-style:normal}
+ul.ck{list-style:none}ul.ck li{padding:3px 0 3px 24px;position:relative}ul.ck li:before{content:"✓";position:absolute;left:4px;color:var(--c);font-weight:700}
+nav{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}nav a{padding:7px 14px;border-radius:999px;background:#fff;border:1px solid var(--l);color:var(--t);text-decoration:none}nav a.on{background:var(--c);border-color:var(--c);color:#fff}
+@media print{nav{display:none}}
+footer{color:var(--m);font-size:12px;text-align:center;padding:16px}
+@media print{button,.noprint{display:none!important}body{background:#fff}section{break-inside:avoid}header{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+:root{--c:#b42318}</style></head><body><div class="wrap">
+<header><h1>STM32 화재 감지 장비 펌웨어 기능 추가</h1><p>하드웨어를 바꾸지 않고 되는 것과 안 되는 것을 첫 주에 먼저 알려 드립니다.</p><div class="kpi"><span>JSON 통신</span><span>원격 설정·수동 조작</span><span>통신 끊김 시 자동 모드</span></div></header>
+<nav><a href="index.html" class="on">화면 체험</a><a href="admin.html">관리자 화면</a><a href="plan.html">개발 계획</a></nav>
+<section><h2>직접 눌러 보는 핵심 화면</h2><div class="hint">PC에서 만든 동작 시뮬레이션입니다(실제 장비 펌웨어 아님). 임계값을 바꾸고, 수동 조작 뒤 통신을 끊어 보세요.</div><div class="row">임계 온도 <input id="th" type="number" value="60" style="width:80px"> 읽기 주기 <select id="iv"><option value="1000">1초</option><option value="500">0.5초</option><option value="2000">2초</option></select><button id="apply" class="p">설정 전송</button><button id="heat">화재 상황 만들기</button></div><div class="row"><button id="open">밸브 수동 열기</button><button id="auto">자동 모드</button><button id="link" class="on">통신 연결됨</button></div><div class="row"><b id="st"></b></div><div id="log" class="log"></div></section>
+<footer>제안 설명용 시연 화면입니다. 모든 데이터는 가상의 예시이며 브라우저 안에서만 동작하고 어디에도 전송되지 않습니다.</footer>
+</div>
+<script>const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const won=n=>n.toLocaleString('ko-KR')+'원';
+let th=60,iv=1000,hot=false,manual=false,link=true,seq=0,t;const log=(d,o)=>{const l=$('#log');l.textContent+=d+' '+JSON.stringify(o)+'\n';l.scrollTop=l.scrollHeight};
+function tick(){const s=[0,1,2].map(i=>Math.round((hot&&i===1?72:24+i)+Math.random()*3));const over=s.some(v=>v>=th);const valve=over||manual;$('#st').textContent='센서 '+s.join(' / ')+'℃ · 밸브 '+(valve?'열림':'닫힘')+' · '+(manual?'수동':'자동');$('#st').style.color=valve?'#b42318':'inherit';if(link)log('▲',{seq:++seq,type:'status',temp:s,valve:valve?'open':'closed'})}
+const run=()=>{clearInterval(t);t=setInterval(tick,iv);tick()};
+const cmd=(o,f)=>{if(!link){log('!',{error:'link down, command ignored'});return}log('▼',{seq:++seq,...o});f();log('▲',{ack:seq,result:'ok'});run()};
+$('#apply').onclick=()=>cmd({type:'config',threshold:+$('#th').value,interval_ms:+$('#iv').value},()=>{th=+$('#th').value;iv=+$('#iv').value});
+$('#open').onclick=()=>cmd({type:'valve',action:'open'},()=>manual=true);$('#auto').onclick=()=>cmd({type:'mode',value:'auto'},()=>manual=false);
+$('#heat').onclick=e=>{hot=!hot;e.target.classList.toggle('on',hot);tick()};
+$('#link').onclick=e=>{link=!link;e.target.textContent=link?'통신 연결됨':'통신 끊김';e.target.classList.toggle('on',link);if(!link){manual=false;log('!',{event:'link lost → auto mode'})}tick()};run();</script></body></html>
