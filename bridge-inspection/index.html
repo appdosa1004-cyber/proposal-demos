@@ -1,6 +1,6 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
-<title>교량·터널 외관조사망도 태블릿 앱 - 화면 체험</title><style>
+<title>교량·터널 외관조사망도 태블릿 앱 - 요구사항 분석</title><style>
 :root{--c:#2454d6;--bg:#f5f6fa;--t:#1c2233;--m:#667085;--l:#e4e7ee}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font:15px/1.6 system-ui,"Malgun Gothic",sans-serif;background:var(--bg);color:var(--t)}
@@ -35,26 +35,8 @@ footer{color:var(--m);font-size:12px;text-align:center;padding:16px}
 @media print{button,.noprint{display:none!important}body{background:#fff}section{break-inside:avoid}header{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 :root{--c:#0f766e}</style></head><body><div class="wrap">
 <header><h1>교량·터널 외관조사망도 태블릿 앱</h1><p>통신이 끊겨도 작성한 손상이 남고, 사무실에 돌아오면 바로 보고서가 나옵니다.</p><div class="kpi"><span>CAD·PDF·이미지 도면</span><span>오프라인 작성</span><span>손상 목록 자동 생성</span></div></header>
-<nav><a href="index.html" class="on">화면 체험</a><a href="admin.html">관리자 화면</a><a href="plan.html">개발 계획</a><a href="analysis.html">요구사항 분석</a></nav>
-<section><h2>직접 눌러 보는 핵심 화면</h2><div class="hint">손상 종류를 고르고 도면 위를 끌어서 그려 보세요. "통신 끊김"을 누른 뒤 그려도 저장되고, 다시 연결하면 올라갑니다.</div><div class="row"><select id="type"><option>균열</option><option>누수</option><option>박리·박락</option><option>백태</option></select><input id="w" type="number" step="0.1" value="0.3" style="width:90px"> mm 폭<button id="net" class="on">통신 연결됨</button><button id="undo">되돌리기</button><button id="csv" class="p">손상 목록 내려받기</button><button onclick="print()">보고서 인쇄</button></div>
-<canvas id="cv" width="900" height="360" style="width:100%;border:1px solid var(--l);border-radius:10px;touch-action:none;background:#fff"></canvas>
-<p id="st" class="hint"></p><div class="scroll"><table><thead><tr><th>번호</th><th>종류</th><th>위치(STA)</th><th>폭(mm)</th><th>길이(m)</th><th>저장</th></tr></thead><tbody id="tb"></tbody></table></div></section>
-<footer>제안 설명용 시연 화면입니다. 모든 데이터는 가상의 예시이며 브라우저 안에서만 동작하고 어디에도 전송되지 않습니다.</footer>
+<nav><a href="index.html" class="on">요구사항 분석</a><a href="plan.html">개발 계획</a></nav>
+<section><h2>1. 필수 과업별 구현 방식</h2><div class="scroll"><table><thead><tr><th>과업</th><th>방식</th><th>확인할 것</th></tr></thead><tbody><tr><td>도면 불러오기</td><td>DWG(R12~R2018)·DXF는 공개 라이브러리로 태블릿 안에서 직접 읽어 벡터로 표시, PDF·이미지는 배경으로 표시</td><td>귀사 실제 도면 1장으로 첫 주에 열기 확인</td></tr><tr><td>망도 작성</td><td>손상 종류(균열·누수·박리·백태 등)를 골라 도면 위에 선·영역으로 표시, 폭·길이·사진 입력</td><td>쓰시는 손상 종류와 기호</td></tr><tr><td>오프라인 작성</td><td>모든 입력을 태블릿 DB에 즉시 저장, 통신이 되면 자동 업로드</td><td>사내 서버(NAS) 접속 방식</td></tr><tr><td>보고서 출력</td><td>망도 도면, 손상 목록표, 사진을 양식에 맞춰 PDF·엑셀로 생성</td><td>현재 보고서 양식 1종</td></tr><tr><td>다수 사용자</td><td>손상마다 고유번호·작성자를 붙여 4명이 동시에 작업해도 덮어쓰지 않음</td><td>현장·사용자 구분 방식</td></tr></tbody></table></div></section><section><h2>2. 개발 방식: 검증된 소스 활용</h2><ul class="ck"><li>처음부터 새로 짜지 않고, 도면 열기·도면 위 표시·사진 첨부가 이미 동작하는 공개 소스를 바탕으로 귀사 업무에 맞게 고칩니다</li><li>도면 읽기: DWG·DXF 읽기 라이브러리(MPL-2.0, 상업 이용 가능)</li><li>앱 바탕: Flutter 기반 현장 도면 앱 소스(MIT, 상업 이용 가능)</li><li>소스 공개 의무가 생기는 GPL 계열은 쓰지 않습니다</li><li>사용한 소스와 라이선스 목록을 납품 때 함께 드립니다</li></ul></section><section><h2>관리 대시보드와 플랫폼</h2><ul class="ck"><li>안드로이드 태블릿 앱과 PC 프로그램을 하나의 소스로 만듭니다. 아이패드가 필요하면 같은 소스로 넓힐 수 있습니다</li><li>현장에서 이미 20개월 넘게 하루 200명이 동시에 사진을 30장 이상씩 올리며 쓰고 있는 검증된 관리 대시보드를 사용합니다</li><li>인터넷이 안 되면 태블릿에 저장했다가 연결되는 순간 자동으로 올라갑니다</li></ul></section><section><h2>3. 직접 개발하는 부분</h2><ul class="ck"><li>손상 종류·폭·길이 입력과 손상 목록 자동 생성</li><li>PDF·이미지 도면 배경과 좌표 맞춤</li><li>4명 동시 작업 합치기와 서버 동기화</li><li>보고서 양식 출력(PDF·엑셀)</li><li>한국어 화면과 점검자 계정</li></ul></section><section><h2>4. 추후 AI 확장을 고려한 구조</h2><ul class="ck"><li>손상마다 사진, 도면 좌표, 종류, 폭·길이를 구조화해 저장합니다</li><li>이 자료를 그대로 균열 자동 인식 학습 자료로 쓸 수 있습니다</li><li>점검 회차를 구분해 두어 나중에 손상 변화 관리 기능을 붙일 수 있습니다</li></ul></section><section><h2>5. 비슷한 기존 작업</h2><div class="scroll"><table><thead><tr><th>작업</th><th>이번 건과 닮은 점</th></tr></thead><tbody><tr><td>수도 계량기 검침 앱</td><td>현장에서 촬영·입력하고 서버로 모음</td></tr><tr><td>현장 사고 보고 앱</td><td>현장 기록을 양식 보고로 정리</td></tr><tr><td>병원 모바일 동의서</td><td>태블릿에서 문서 위에 직접 작성·서명</td></tr></tbody></table></div><p class="hint">CAD 도면 앱은 이번이 처음이라 도면 열기를 가장 먼저 검증합니다.</p></section><section><h2>6. 위험과 대응</h2><div class="scroll"><table><thead><tr><th>위험</th><th>대응</th></tr></thead><tbody><tr><td>특정 DWG가 안 열림</td><td>첫 주에 실제 도면으로 확인, 안 열리는 도면은 DXF 저장본으로 대체</td></tr><tr><td>큰 도면에서 느려짐</td><td>쓰지 않는 블록은 불러오지 않고 화면에 보이는 부분만 그림</td></tr><tr><td>보고서 양식 범위 확대</td><td>양식 1종을 완료 기준으로 하고 추가는 건별 협의</td></tr><tr><td>동시 작업 충돌</td><td>손상 단위 고유번호로 합치고 같은 손상 수정은 최신 기록과 이력을 함께 보관</td></tr></tbody></table></div></section><section><h2>7. 납품물</h2><ul class="ck"><li>안드로이드 태블릿 앱 설치본</li><li>전체 소스코드와 사용 소스·라이선스 목록</li><li>사용 설명서, 검수 후 3개월 무상 오류 수정</li></ul></section>
+<footer>제안 설명용 문서입니다.</footer>
 </div>
-<script>const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
-const won=n=>n.toLocaleString('ko-KR')+'원';
-const cv=$('#cv'),x=cv.getContext('2d');let online=true,cur=null,list=JSON.parse(localStorage.getItem('brg')||'[]');
-const col={'균열':'#dc2626','누수':'#2563eb','박리·박락':'#d97706','백태':'#7c3aed'};
-function plan(){x.clearRect(0,0,900,360);x.strokeStyle='#94a3b8';x.lineWidth=1;x.strokeRect(40,40,820,280);x.beginPath();for(let i=1;i<10;i++){x.moveTo(40+i*82,40);x.lineTo(40+i*82,320)}[133,227].forEach(y=>{x.moveTo(40,y);x.lineTo(860,y)});x.stroke();x.fillStyle='#64748b';x.font='12px sans-serif';for(let i=0;i<=10;i++)x.fillText('STA '+i*5+'m',30+i*82,336);['좌측벽','천장','우측벽'].forEach((t,i)=>x.fillText(t,4,90+i*94))}
-function draw(){plan();[...list,cur].filter(Boolean).forEach(d=>{x.strokeStyle=col[d.type];x.lineWidth=3;x.beginPath();d.p.forEach((p,i)=>i?x.lineTo(...p):x.moveTo(...p));x.stroke();x.fillStyle=col[d.type];if(d.n)x.fillText('#'+d.n,d.p[0][0]+4,d.p[0][1]-6)})}
-const len=p=>p.reduce((s,q,i)=>i?s+Math.hypot(q[0]-p[i-1][0],q[1]-p[i-1][1]):0,0)*50/820;
-function table(){$('#tb').replaceChildren(...list.map(d=>el('tr',{},...[d.n,d.type,((d.p[0][0]-40)*50/820).toFixed(1)+'m',d.w,len(d.p).toFixed(2),d.sync?'서버':'태블릿'].map(v=>el('td',{textContent:v})))));const q=list.filter(d=>!d.sync).length;$('#st').textContent='손상 '+list.length+'건, 업로드 대기 '+q+'건';localStorage.setItem('brg',JSON.stringify(list))}
-const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*900/r.width,(e.clientY-r.top)*360/r.height]};
-cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);cur={type:$('#type').value,w:$('#w').value,p:[pos(e)]}};
-cv.onpointermove=e=>{if(cur){cur.p.push(pos(e));draw()}};
-cv.onpointerup=()=>{if(cur&&len(cur.p)>.1){cur.n=list.length+1;cur.sync=online;list.push(cur)}cur=null;draw();table()};
-$('#undo').onclick=()=>{list.pop();draw();table()};
-$('#net').onclick=e=>{online=!online;e.target.textContent=online?'통신 연결됨':'통신 끊김';e.target.classList.toggle('on',online);if(online)list.forEach(d=>d.sync=true);table()};
-$('#csv').onclick=()=>{const t='\ufeff번호,종류,폭(mm),길이(m)\n'+list.map(d=>[d.n,d.type,d.w,len(d.p).toFixed(2)].join(',')).join('\n');const a=el('a',{href:URL.createObjectURL(new Blob([t],{type:'text/csv'})),download:'손상목록.csv'});a.click()};
-draw();table();</script></body></html>
+</body></html>
