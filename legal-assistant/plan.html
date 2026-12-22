@@ -33,14 +33,13 @@ nav{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}nav a{padding:7px 14px;b
 @media print{nav{display:none}}
 footer{color:var(--m);font-size:12px;text-align:center;padding:16px}
 @media print{button,.noprint{display:none!important}body{background:#fff}section{break-inside:avoid}header{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
-:root{--c:#1e3a5f}</style></head><body><div class="wrap">
-<header><h1>법률사무소 사내 상담 AI 에이전트</h1><p>자료에 있으면 근거와 함께 답하고, 없으면 "자료 없음"이라고 말합니다.</p><div class="kpi"><span>근거 문서 표시</span><span>개인정보 자동 가림</span><span>권한별 문서 검색</span></div></header>
-<nav><a href="index.html">화면 체험</a><a href="admin.html">관리자 화면</a><a href="plan.html" class="on">개발 계획</a></nav>
+:root{--c:#1e3a5f}.pledge{background:linear-gradient(135deg,#eff6ff,#fff);border-color:#bfdbfe}.pledge h2{font-size:19px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:14px}.stats div{background:#fff;border:1px solid var(--l);border-radius:10px;padding:12px;font-size:13px;color:var(--m)}.stats b{display:block;font-size:20px;color:var(--c)}.tag.ok{background:#dbeafe;color:#1e3a5f;white-space:nowrap}table.req td{padding:9px 6px;vertical-align:top}.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}.shot svg{width:100%;height:auto;display:block;filter:drop-shadow(0 6px 14px rgba(15,23,42,.18))}.shot figcaption{font-weight:600;margin-top:8px;text-align:center}</style></head><body><div class="wrap">
+<header><h1>법률사무소 사내 상담 AI 에이전트</h1><p>공고의 요구사항 그대로 만듭니다. 자료에 있으면 근거와 함께 답하고, 없으면 "자료 없음"이라고 말합니다.</p><div class="kpi"><span>근거 문서 표시</span><span>개인정보 자동 가림</span><span>권한별 문서 검색</span></div></header>
+<nav><a href="index.html">요구사항 분석</a><a href="plan.html" class="on">개발 계획</a></nav>
 <section><h2>진행 순서</h2><ol class="tl"><li><b>10일</b>문서 올리기와 근거 표시 답변</li><li><b>20일</b>권한과 개인정보 가림</li><li><b>30일</b>상담일지, 변호사 확인, 카카오워크</li><li><b>40일</b>검수 질문 40개 통과, 배포</li></ol></section>
 <section><h2>구성</h2><div class="flow"><span>문서(PDF·DOCX·HWP)</span><i>→</i><span>권한 필터 검색</span><i>→</i><span>개인정보 가림</span><i>→</i><span>AI 답변+원문 대조</span><i>→</i><span>상담일지·관리자 웹</span></div></section>
-<div class="cols"><section><h2>완료 확인 기준</h2><ul class="ck"><li>준비된 질문 30개에 근거 표시 답변</li><li>자료 없는 질문 10개는 "자료 없음"</li><li>권한 없는 문서는 검색 제외</li><li>AI 전송 기록에 주민번호·전화·계좌 없음</li></ul></section>
-<section><h2>아래 정보를 알려 주세요</h2><ul class="ck"><li>매뉴얼 분량과 스캔본 비중은 어느 정도인가요?</li><li>n8n PoC에서 이어 쓰고 싶은 부분이 있나요?</li></ul><p class="hint" style="margin-top:8px">계약 전 확인은 메시지나 전화로 하고, 방문 미팅이 필요 시 계약 후에 진행합니다.</p></section></div>
-<section><h2>함께 일하는 방식</h2><ul class="ck"><li>개발 대시보드와 GitHub에서 진행 상황을 확인하실 수 있습니다</li><li>동작은 이미지와 동영상으로 확인하실 수 있습니다</li><li>전체 상세 진행도도 개발 대시보드에 표시합니다</li><li>범위가 바뀌면 일정과 금액을 문서로 먼저 합의합니다</li><li>소스코드와 운영 계정은 발주처 명의로 인도합니다</li></ul></section>
-<footer>제안 설명용 시연 화면입니다. 모든 데이터는 가상의 예시이며 브라우저 안에서만 동작하고 어디에도 전송되지 않습니다.</footer>
+<section><h2>완료 확인 기준</h2><ul class="ck"><li>준비된 질문 30개에 근거 표시 답변</li><li>자료 없는 질문 10개는 "자료 없음"</li><li>권한 없는 문서는 검색 제외</li><li>AI 전송 기록에 주민번호·전화·계좌 없음</li></ul></section>
+<section><h2>함께 일하는 방식</h2><ul class="ck"><li>기능을 마일스톤으로 나눠 동시에 작업합니다(문서 검색, 상담일지, 관리자 웹, 개인정보 가림 병행)</li><li>개발 대시보드와 GitHub에서 진행 상황을 확인하실 수 있습니다</li><li>동작은 이미지와 동영상으로 확인하실 수 있습니다</li><li>검수 시험 결과표를 수정할 때마다 드립니다</li><li>범위가 바뀌면 일정과 금액을 문서로 먼저 합의합니다</li><li>소스코드는 귀사 저장소로 이전합니다</li></ul></section>
+<footer>제안 설명용 문서입니다.</footer>
 </div>
 </body></html>
