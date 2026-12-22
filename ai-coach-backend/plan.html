@@ -20,6 +20,7 @@ button:disabled{opacity:.45;cursor:default}
 .card{border:1px solid var(--l);border-radius:10px;padding:12px}
 .card.sel{border-color:var(--c);box-shadow:0 0 0 2px var(--c) inset}
 table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid var(--l);padding:6px;text-align:left}
+.listing{display:inline-block;margin-top:12px;padding:8px 16px;border-radius:8px;background:#fff;color:var(--c);font-weight:700;font-size:13px;text-decoration:none;border:1px solid rgba(255,255,255,.6)}.listing:hover{opacity:.9}
 .scroll{overflow-x:auto}
 .tag{display:inline-block;border-radius:6px;padding:1px 8px;font-size:12px;background:#eef2ff;color:var(--c)}
 .tag.w{background:#fff1e7;color:#b54708}
@@ -34,7 +35,7 @@ nav{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}nav a{padding:7px 14px;b
 footer{color:var(--m);font-size:12px;text-align:center;padding:16px}
 @media print{button,.noprint{display:none!important}body{background:#fff}section{break-inside:avoid}header{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 :root{--c:#0e7490}.pledge{background:linear-gradient(135deg,#eff6ff,#fff);border-color:#bfdbfe}.pledge h2{font-size:19px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:14px}.stats div{background:#fff;border:1px solid var(--l);border-radius:10px;padding:12px;font-size:13px;color:var(--m)}.stats b{display:block;font-size:20px;color:var(--c)}.tag.ok{background:#dbeafe;color:#0e7490;white-space:nowrap}table.req td{padding:9px 6px;vertical-align:top}.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}.shot svg{width:100%;height:auto;display:block;filter:drop-shadow(0 6px 14px rgba(15,23,42,.18))}.shot figcaption{font-weight:600;margin-top:8px;text-align:center}</style></head><body><div class="wrap">
-<header><h1>청년 창업가 AI 코칭 웹앱 백엔드 구축</h1><p>공고의 요구사항 그대로 만듭니다. AI 키는 서버에만 두고, 팀별로 데이터를 나누며, 지출이 상한을 넘지 않게 서버가 막습니다.</p><div class="kpi"><span>서버 5개 영역</span><span>키는 서버에만</span><span>개발 20일 내외</span></div></header>
+<header><h1>청년 창업가 AI 코칭 웹앱 백엔드 구축</h1><p>공고의 요구사항 그대로 만듭니다. AI 키는 서버에만 두고, 팀별로 데이터를 나누며, 지출이 상한을 넘지 않게 서버가 막습니다.</p><div class="kpi"><span>서버 5개 영역</span><span>키는 서버에만</span><span>개발 20일 내외</span></div><a class="listing" href="https://project.wishket.com/project/160254/" target="_blank" rel="noopener">공고 원문 보기</a></header>
 <nav><a href="index.html">요구사항 분석</a><a href="plan.html" class="on">개발 계획</a></nav>
 <section><h2>진행 순서</h2><ol class="tl"><li><b>1~5일</b>AI API 프록시(키 보관, 스트리밍, 한도)와 팀 입장 인증</li><li><b>6~12일</b>DB 설계, 팀 단위 데이터 분리, 세션 복구, 오프라인 동기화</li><li><b>10~15일</b>멘토 대시보드(읽기 전용)</li><li><b>16~20일</b>보안 점검과 보고서, 운영 문서, 코드 설명 세션</li></ol></section>
 <section><h2>구성</h2><div class="flow"><span>웹앱(PWA)</span><i>→</i><span>서버리스 서버</span><i>→</i><span>AI 중계(SSE)</span><i>→</i><span>Supabase RLS</span><i>→</i><span>멘토 대시보드</span></div></section>
